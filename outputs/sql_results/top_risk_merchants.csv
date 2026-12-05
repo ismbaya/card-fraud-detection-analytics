@@ -1,0 +1,4 @@
+merchant_id,merchant_category,transactions,fraud,fraud_rate_pct,risk_rank
+MID016112,gas_station,44,3,6.82,1
+MID019791,electronics,58,3,5.17,2
+MID008362,entertainment,67,3,4.48,3

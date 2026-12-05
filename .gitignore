@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Local databases rebuilt by python/02_run_sql.py
+outputs/*.db
+
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix.bak
+
+# Office lock files
+~$*
+.~lock.*
+
+# Large files: raw download (175 MB) and the full clean file (~35 MB)
+data/raw/*.csv
+data/clean/transactions_clean.csv.gz

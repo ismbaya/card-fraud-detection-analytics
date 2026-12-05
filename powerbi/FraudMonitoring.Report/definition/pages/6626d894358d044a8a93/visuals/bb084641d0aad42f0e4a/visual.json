@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "bb084641d0aad42f0e4a",
+  "position": {
+    "x": 20,
+    "y": 215,
+    "z": 6000,
+    "width": 620,
+    "height": 260,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fraud_cases"
+                    }
+                  },
+                  "Property": "fraud_type"
+                }
+              },
+              "queryRef": "fraud_cases.fraud_type",
+              "nativeQueryRef": "fraud_type"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fraud_cases"
+                    }
+                  },
+                  "Property": "flagged_by_rules"
+                }
+              },
+              "queryRef": "fraud_cases.flagged_by_rules",
+              "nativeQueryRef": "flagged_by_rules"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fraud_cases"
+                    }
+                  },
+                  "Property": "Case Count"
+                }
+              },
+              "queryRef": "fraud_cases.Case Count",
+              "nativeQueryRef": "Case Count"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cases caught and missed by the rules, by fraud type'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

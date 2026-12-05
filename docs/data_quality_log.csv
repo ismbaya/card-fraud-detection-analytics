@@ -1,0 +1,10 @@
+check,records,note
+Rows in raw file,1000000,
+Duplicate transaction IDs,0,None found
+Amount <= 0,0,None found
+Currencies,1,"All USD, column dropped"
+is_fraud and fraud_type disagree,0,None found
+Merchant coordinates outside the merchant's country,981617,Coordinates judged synthetic; not used for mapping
+IP address and raw device ID,0,Dropped; device replaced by hashed key
+Rows in clean file,1000000,
+Confirmed fraud,1490,0.149% of transactions

@@ -1,0 +1,130 @@
+table fraud_cases
+	lineageTag: 4591c8f9-2147-044d-fd3d-30473f13c2fc
+
+	measure 'Case Count' = COUNTROWS(fraud_cases)
+		formatString: #,0
+		displayFolder: Cases
+		lineageTag: ea6c9a3b-780b-1685-0351-c4a7a2cb3a65
+
+	measure 'Avg Fraud Amount' = AVERAGE(fraud_cases[amount])
+		formatString: $#,0.00
+		displayFolder: Cases
+		lineageTag: 8041adac-c722-65d8-d0ca-b7e765993940
+
+	measure 'New Device Share' = DIVIDE(CALCULATE([Case Count], fraud_cases[new_device_for_customer] = "Yes"), [Case Count])
+		formatString: 0.0%
+		displayFolder: Cases
+		lineageTag: ba5ca0af-cb84-5af8-7e28-e3ae4c9aff76
+
+	measure 'Missed By Rules' = CALCULATE([Case Count], fraud_cases[flagged_by_rules] = "No")
+		formatString: #,0
+		displayFolder: Cases
+		lineageTag: 7360d145-cfe2-7063-a059-4ca61b14f1f6
+
+	column transaction_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: transaction_id
+		lineageTag: fb885604-89ab-e18e-3d2c-9f7e0382c470
+
+	column date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: date
+		lineageTag: a2c628b2-0ea7-b92c-91a8-d746e82d7f80
+
+	column hour
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: hour
+		lineageTag: 2517a910-1345-7abb-3ded-a0d5839dc672
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+		lineageTag: 670e2345-8eac-e94f-eae4-3242514ecd19
+
+	column merchant_category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: merchant_category
+		lineageTag: ce1388c9-107c-fff7-248c-04c00f3f5392
+
+	column merchant_country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: merchant_country
+		lineageTag: fa6cff5f-1178-6d75-8b1f-d7775ecc4538
+
+	column transaction_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: transaction_type
+		lineageTag: 1736fb4f-5345-8b0e-a93d-5db4c0fd819d
+
+	column amount
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: amount
+		lineageTag: 6e7aa5d5-97b3-6a8c-8f2b-d15e906da9bf
+
+	column fraud_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fraud_type
+		lineageTag: af9b5e38-ad09-612b-58e9-ce225b46cc8f
+
+	column new_device_for_customer
+		dataType: string
+		summarizeBy: none
+		sourceColumn: new_device_for_customer
+		lineageTag: 621b5cd3-d1a7-d70c-cac4-2cd5a12de486
+
+	column amount_vs_customer_median
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: amount_vs_customer_median
+		lineageTag: 3b3fa185-ee24-c941-bdbf-1bd4da7212da
+
+	column hours_since_prev_card_txn
+		dataType: double
+		summarizeBy: none
+		sourceColumn: hours_since_prev_card_txn
+		lineageTag: 2431a3f9-006c-78f4-ff66-009522c458cd
+
+	column rule_card_testing
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rule_card_testing
+		lineageTag: 0c252da5-f0de-72c0-bb56-44fe26008776
+
+	column rule_new_device_high_amount
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rule_new_device_high_amount
+		lineageTag: b8a03092-121e-b911-81b1-f17094cedda0
+
+	column rule_transfer
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rule_transfer
+		lineageTag: e171e69e-e165-4fd1-77a5-34e08b18c4de
+
+	column flagged_by_rules
+		dataType: string
+		summarizeBy: none
+		sourceColumn: flagged_by_rules
+		lineageTag: 3832eb76-d5d4-15c4-5c03-fc88cf7a2473
+
+	partition fraud_cases = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fraud_cases.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Promoted, {"transaction_id", "date", "hour", "customer_id", "merchant_category", "merchant_country", "transaction_type", "amount", "fraud_type", "new_device_for_customer", "amount_vs_customer_median", "hours_since_prev_card_txn", "rule_card_testing", "rule_new_device_high_amount", "rule_transfer", "flagged_by_rules"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"transaction_id", type text}, {"date", type date}, {"hour", Int64.Type}, {"customer_id", type text}, {"merchant_category", type text}, {"merchant_country", type text}, {"transaction_type", type text}, {"amount", type number}, {"fraud_type", type text}, {"new_device_for_customer", type text}, {"amount_vs_customer_median", type number}, {"hours_since_prev_card_txn", type number}, {"rule_card_testing", type text}, {"rule_new_device_high_amount", type text}, {"rule_transfer", type text}, {"flagged_by_rules", type text}}, "en-GB")
+				in
+				    Typed

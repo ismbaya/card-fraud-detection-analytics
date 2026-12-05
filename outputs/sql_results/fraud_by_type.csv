@@ -1,0 +1,6 @@
+fraud_type,cases,avg_amount,pct_new_device,pct_under_5_usd
+legitimate,998510,38.22,9.6,9.8
+card_testing,800,1.76,88.6,100.0
+geo_anomaly,400,36.42,9.5,9.3
+account_takeover,210,90.33,92.9,0.5
+money_laundering_ring,80,27.51,90.0,1.3

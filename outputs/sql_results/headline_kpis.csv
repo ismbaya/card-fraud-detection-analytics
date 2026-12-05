@@ -1,0 +1,2 @@
+transactions,customers,amount_usd,fraud_transactions,fraud_rate_pct,fraud_amount_usd
+1000000,99996,38200372.0,1490,0.149,37144.0

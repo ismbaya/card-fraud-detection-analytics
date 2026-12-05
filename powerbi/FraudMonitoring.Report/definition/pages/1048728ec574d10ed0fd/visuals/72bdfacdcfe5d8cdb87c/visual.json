@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "72bdfacdcfe5d8cdb87c",
+  "position": {
+    "x": 646.0,
+    "y": 90,
+    "z": 6000,
+    "width": 196.66666666666666,
+    "height": 110,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "daily_summary"
+                    }
+                  },
+                  "Property": "Fraud Value"
+                }
+              },
+              "queryRef": "daily_summary.Fraud Value",
+              "nativeQueryRef": "Fraud Value"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

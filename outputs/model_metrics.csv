@@ -1,0 +1,4 @@
+method,precision,recall,alerts,pr_auc,lift_over_random,test_transactions,test_fraud_rate
+Rules (3 rules),0.1146,0.6883,2217,,78.4691,252730,0.0015
+Gradient boosting model,0.0544,0.7019,4765,0.498,37.2278,252730,0.0015
+"Model, top alerts (same volume as rules)",0.1042,0.626,2217,,71.3636,252730,0.0015

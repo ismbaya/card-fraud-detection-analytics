@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "864147e927b8f9c46b8e",
+  "position": {
+    "x": 333.0,
+    "y": 90,
+    "z": 3000,
+    "width": 301.0,
+    "height": 110,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fraud_cases"
+                    }
+                  },
+                  "Property": "Avg Fraud Amount"
+                }
+              },
+              "queryRef": "fraud_cases.Avg Fraud Amount",
+              "nativeQueryRef": "Avg Fraud Amount"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

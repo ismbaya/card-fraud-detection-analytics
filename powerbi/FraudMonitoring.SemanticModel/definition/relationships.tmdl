@@ -1,0 +1,7 @@
+relationship 11238009-d97c-1a9d-6ded-dae9bf247c68
+	fromColumn: daily_summary.date
+	toColumn: dim_date.date
+
+relationship 7027f4a0-4dcf-6f6e-36ae-eda33d2e30c4
+	fromColumn: fraud_cases.date
+	toColumn: dim_date.date

@@ -1,0 +1,6 @@
+fraud_type,card_testing_rule,new_device_rule,transfer_rule,transactions
+account_takeover,1,114,0,210
+card_testing,709,1,0,800
+geo_anomaly,3,5,0,400
+legitimate,9357,24362,0,998510
+money_laundering_ring,1,19,80,80

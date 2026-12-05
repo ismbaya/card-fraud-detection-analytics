@@ -1,0 +1,26 @@
+{
+  "name": "CY24SU10",
+  "dataColors": [
+    "#1F6E8C",
+    "#E07A2E",
+    "#2E8B57",
+    "#8E5EA2",
+    "#C0392B",
+    "#7F8C8D",
+    "#16A085",
+    "#D4AC0D",
+    "#34495E",
+    "#E67E22",
+    "#27AE60",
+    "#9B59B6"
+  ],
+  "foreground": "#252423",
+  "background": "#FFFFFF",
+  "tableAccent": "#1F6E8C",
+  "good": "#2E8B57",
+  "neutral": "#D4AC0D",
+  "bad": "#C0392B",
+  "maximum": "#1F6E8C",
+  "center": "#D4AC0D",
+  "minimum": "#F4F9FB"
+}
