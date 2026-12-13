@@ -37,6 +37,20 @@ The model (PR-AUC 0.50) does not beat the rules here, because almost all the sig
 
 `docs/data_quality_log.csv` records the checks. No duplicate IDs, no zero or negative amounts, one currency, and fraud labels agree with fraud types. The merchant latitude and longitude do not match the merchant country in 98% of rows, so the coordinates are synthetic and no map is built from them. IP addresses are dropped and device IDs are hashed.
 
+## Power BI dashboard
+
+The report is in [`powerbi/FraudMonitoring.pbix`](powerbi/FraudMonitoring.pbix) (also saved as a Power BI project, `.pbip`, in the same folder).
+
+**Fraud overview**
+
+![Fraud overview](powerbi/screens/page1-fraud-overview.png)
+
+**Fraud cases and rules**
+
+![Fraud cases and rules](powerbi/screens/page2-fraud-cases-and-rules.png)
+
+To refresh, open the .pbix, go to Transform data > Edit parameters, and set DataFolder to this repo's data\clean folder.
+
 ## How it is built
 
 | Step | Tool | Files |

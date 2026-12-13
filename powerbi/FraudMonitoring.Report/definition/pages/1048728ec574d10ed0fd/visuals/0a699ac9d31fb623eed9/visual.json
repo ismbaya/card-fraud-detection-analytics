@@ -23,10 +23,10 @@
                       "Entity": "daily_summary"
                     }
                   },
-                  "Property": "Transactions"
+                  "Property": "Total Transactions"
                 }
               },
-              "queryRef": "daily_summary.Transactions",
+              "queryRef": "daily_summary.Total Transactions",
               "nativeQueryRef": "Transactions"
             }
           ]

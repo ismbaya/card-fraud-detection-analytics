@@ -1,2 +1,2 @@
-expression DataFolder = "C:\PortfolioData\Documents\GitHub\card-fraud-detection-analytics\data\clean\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression DataFolder = "C:\PortfolioData\Documents\Data Analyst\Portfolio Projects\card-fraud-detection-analytics\data\clean\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 0e33edaa-f6d1-041c-2ab0-0e1f67021f60

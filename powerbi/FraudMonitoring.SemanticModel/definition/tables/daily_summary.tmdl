@@ -1,7 +1,7 @@
 table daily_summary
 	lineageTag: 5a22a011-2ff3-195a-ab28-92ecd2e61cef
 
-	measure Transactions = SUM(daily_summary[transactions])
+	measure 'Total Transactions' = SUM(daily_summary[transactions])
 		formatString: #,0
 		displayFolder: Volume
 		lineageTag: 43fece7e-dfef-2746-f79f-7f8969d01765
@@ -21,7 +21,7 @@ table daily_summary
 		displayFolder: Fraud
 		lineageTag: c90bd00c-ea49-1e60-1abd-827190796279
 
-	measure 'Fraud Rate' = DIVIDE([Fraud Cases], [Transactions])
+	measure 'Fraud Rate' = DIVIDE([Fraud Cases], [Total Transactions])
 		formatString: 0.000%
 		displayFolder: Fraud
 		lineageTag: a5e119f5-0946-290b-883f-7d30e2d82638
