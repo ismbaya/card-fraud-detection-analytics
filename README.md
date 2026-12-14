@@ -1,6 +1,6 @@
 # Card fraud detection and monitoring
 
-One million card transactions over twelve months, 0.149% of them confirmed fraud. The project profiles the four fraud types, builds simple explainable rules, tests them against a machine learning model on held-out months, and reports the results in SQL, Excel and Power BI.
+One million synthetic card transactions over twelve months, 0.149% of them confirmed fraud. The project profiles the four fraud types, builds simple explainable rules, tests them against a machine learning model on held-out months, and reports the results in SQL, Excel and Power BI.
 
 ![Precision and recall](docs/images/precision_recall.png)
 
@@ -51,6 +51,10 @@ The report is in [`powerbi/FraudMonitoring.pbix`](powerbi/FraudMonitoring.pbix) 
 
 To refresh, open the .pbix, go to Transform data > Edit parameters, and set DataFolder to the data\clean folder wherever you cloned this repo, ending with a backslash. It ships set to `C:\PortfolioData\card-fraud-detection-analytics\data\clean\`.
 
+## Excel dashboard
+
+![Excel dashboard](docs/images/excel_dashboard.png)
+
 ## How it is built
 
 | Step | Tool | Files |
@@ -71,7 +75,7 @@ To open the Power BI project: open the `.pbip` file in Power BI Desktop, set the
 
 The raw file (175 MB) and the full clean file are too large for the repo. `data/clean/` holds the daily summary, every fraud case and a 61,490-row sample.
 
-1. Save the dataset as `data/raw/fraud_detection_dataset.csv`.
+1. Download the dataset (see Data source below), unzip it and save the CSV as `data/raw/fraud_detection_dataset.csv`.
 2. Then:
 
 ```bash
@@ -79,10 +83,17 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
+## Data source and licence
+
+- Dataset: Rashid, M. (2025). *Synthetic Banking Transaction Dataset with Multi-Pattern Fraud Labels for Machine Learning Research*, version 2. Mendeley Data. [doi:10.17632/ktbthg777x.2](https://doi.org/10.17632/ktbthg777x.2). Licence: CC BY 4.0.
+- The data is synthetic: one million generated transactions with four planted fraud patterns. No real cardholder data is involved.
+- The 175 MB raw file is not committed. The cleaned extracts in `data/clean/` are derived from it and shared under the same CC BY 4.0 terms.
+- Code in this repo is MIT licensed (see `LICENSE`).
+
 ## How AI was used
 
 I used Claude to draft parts of the Python and SQL. I tested every rule against the labels, checked the dashboard totals against the SQL results, and wrote the conclusions myself. No real cardholder data is involved.
 
 ## Author
 
-Simon Mbaya James, MEAL and data analyst. [LinkedIn](https://www.linkedin.com/in/ismbaya) | [Portfolio](https://linktr.ee/ismbaya)
+Simon Mbaya James, MEAL and data analyst. [LinkedIn](https://www.linkedin.com/in/ismbaya) | [Portfolio](https://simonmbaya.com) | [GitHub](https://github.com/ismbaya)
