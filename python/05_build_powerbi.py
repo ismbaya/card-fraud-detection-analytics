@@ -88,5 +88,5 @@ tables = [
 ]
 pb.build(ROOT / "powerbi", "FraudMonitoring", tables, measures, pages,
          relationships=[(F, "date", "dim_date", "date"), (C, "date", "dim_date", "date")],
-         data_folder=r"C:\PortfolioData\Documents\GitHub\card-fraud-detection-analytics\data\clean" + "\\")
+         data_folder=r"C:\PortfolioData\card-fraud-detection-analytics\data\clean" + "\\")
 print("Power BI project written")

@@ -49,7 +49,7 @@ The report is in [`powerbi/FraudMonitoring.pbix`](powerbi/FraudMonitoring.pbix) 
 
 ![Fraud cases and rules](powerbi/screens/page2-fraud-cases-and-rules.png)
 
-To refresh, open the .pbix, go to Transform data > Edit parameters, and set DataFolder to this repo's data\clean folder.
+To refresh, open the .pbix, go to Transform data > Edit parameters, and set DataFolder to the data\clean folder wherever you cloned this repo, ending with a backslash. It ships set to `C:\PortfolioData\card-fraud-detection-analytics\data\clean\`.
 
 ## How it is built
 
