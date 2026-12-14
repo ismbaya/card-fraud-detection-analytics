@@ -67,7 +67,7 @@ To refresh, open the .pbix, go to Transform data > Edit parameters, and set Data
 
 SQL includes fraud rates by type, category, country and hour, a confusion matrix for the rules, a running total of fraud by month, a merchant risk ranking with `DENSE_RANK`, and a velocity test using a `RANGE` window over epoch seconds (it showed no burst pattern, which is why the rules use device and amount).
 
-Excel works from a daily summary (36,673 rows, one per day, category and country) with month, category and country filters. Power BI has the daily summary, every fraud case at row level and a date table, with 15 DAX measures including month-on-month change and rule precision and recall. Note that the fraud-type visuals on page one respond to the month slicer but not to the category and country slicers, because they come from the case table.
+Excel works from a daily summary (36,673 rows, one per day, category and country) with month, category and country filters. Power BI has the daily summary, every fraud case at row level and a date table, with 15 DAX measures including month-on-month change and rule precision and recall. The merchant category chart shows purchases only: all 80 transfers are fraud (the laundering ring), and their 100% rate would flatten every other bar. Note that the fraud-type visuals on page one respond to the month slicer but not to the category and country slicers, because they come from the case table.
 
 To open the Power BI project: open the `.pbip` file in Power BI Desktop, set the `DataFolder` parameter to your local `data\clean\` folder ending with a backslash, then Refresh.
 

@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "daily_summary.Total Transactions",
-              "nativeQueryRef": "Transactions"
+              "nativeQueryRef": "Total Transactions"
             }
           ]
         }

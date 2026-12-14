@@ -150,12 +150,26 @@ def _visual(v, default_table, z, seed):
     if container:
         vis["visualContainerObjects"] = container
     x, y, w, h = v["pos"]
-    return {
+    out = {
         "$schema": f"{SCHEMA}/item/report/definition/visualContainer/1.4.0/schema.json",
         "name": _id(seed),
         "position": {"x": x, "y": y, "z": z, "width": w, "height": h, "tabOrder": z},
         "visual": vis,
     }
+    if v.get("exclude"):
+        # visual-level filter: drop the listed values of one column
+        tbl, col, values = v["exclude"]
+        src = {"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": col}}
+        cond = {"Not": {"Expression": {"In": {"Expressions": [src], "Values": [
+            [{"Literal": {"Value": "'%s'" % val.replace("'", "''")}}] for val in values]}}}}
+        out["filterConfig"] = {"filters": [{
+            "name": _id(seed + "filter"),
+            "field": {"Column": {"Expression": {"SourceRef": {"Entity": tbl}}, "Property": col}},
+            "type": "Categorical",
+            "filter": {"Version": 2, "From": [{"Name": "t", "Entity": tbl, "Type": 0}],
+                       "Where": [{"Condition": cond}]},
+        }]}
+    return out
 
 
 THEME = {

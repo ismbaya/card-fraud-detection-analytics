@@ -30,11 +30,11 @@ case_cols = [("transaction_id", "string"), ("date", "dateTime"), ("hour", "int64
 date_cols = [("date", "dateTime"), ("year", "int64"), ("month_number", "int64"), ("year_month", "string"),
              ("weekday", "string"), ("weekday_number", "int64")]
 M = [
-    ("Transactions", f"SUM({F}[transactions])", "#,0", "Volume", F),
+    ("Total Transactions", f"SUM({F}[transactions])", "#,0", "Volume", F),
     ("Transaction Value", f"SUM({F}[amount_usd])", "$#,0", "Volume", F),
     ("Fraud Cases", f"SUM({F}[fraud_transactions])", "#,0", "Fraud", F),
     ("Fraud Value", f"SUM({F}[fraud_amount_usd])", "$#,0", "Fraud", F),
-    ("Fraud Rate", "DIVIDE([Fraud Cases], [Transactions])", "0.000%", "Fraud", F),
+    ("Fraud Rate", "DIVIDE([Fraud Cases], [Total Transactions])", "0.000%", "Fraud", F),
     ("Fraud Rate (bps)", "[Fraud Rate] * 10000", "0.0", "Fraud", F),
     ("Rule Alerts", f"SUM({F}[flagged_by_rules])", "#,0", "Rules", F),
     ("Rule Precision", f"DIVIDE(SUM({F}[flagged_and_fraud]), [Rule Alerts])", "0.0%", "Rules", F),
@@ -57,13 +57,15 @@ slicers = [
 pages = [
     {"name": "Fraud overview", "visuals": slicers + [
         dict(v, fields={"Values": [("measure", v["fields"]["Values"][0][1], F)]}) for v in pb.kpi_row(
-            ["Transactions", "Fraud Cases", "Fraud Rate", "Fraud Value", "Rule Precision", "Rule Recall"], y=90)] + [
+            ["Total Transactions", "Fraud Cases", "Fraud Rate", "Fraud Value", "Rule Precision", "Rule Recall"], y=90)] + [
         {"type": "lineChart", "pos": (20, 215, 820, 245), "title": "Fraud cases per month",
          "fields": {"Category": [c("year_month", "dim_date")], "Y": [m("Fraud Cases")]}},
         {"type": "donutChart", "pos": (850, 215, 410, 245), "title": "Fraud cases by type",
          "fields": {"Category": [c("fraud_type", C)], "Y": [m("Case Count", C)]}},
-        {"type": "clusteredBarChart", "pos": (20, 470, 620, 240), "title": "Fraud rate by merchant category (basis points)",
-         "fields": {"Category": [c("merchant_category")], "Y": [m("Fraud Rate (bps)")]}, "sort": m("Fraud Rate (bps)")},
+        {"type": "clusteredBarChart", "pos": (20, 470, 620, 240), "title": "Fraud rate by merchant category, purchases only (basis points)",
+         "fields": {"Category": [c("merchant_category")], "Y": [m("Fraud Rate (bps)")]}, "sort": m("Fraud Rate (bps)"),
+         # the 80 transfers are all fraud (laundering ring): 10,000 bps would flatten every other bar
+         "exclude": ("daily_summary", "merchant_category", ["transfer"])},
         {"type": "clusteredColumnChart", "pos": (650, 470, 610, 240), "title": "Fraud rate by merchant country (basis points)",
          "fields": {"Category": [c("merchant_country")], "Y": [m("Fraud Rate (bps)")]}, "sort": m("Fraud Rate (bps)")},
     ]},
